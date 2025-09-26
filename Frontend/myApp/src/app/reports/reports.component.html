@@ -1,0 +1,144 @@
+<nav>
+    <div class="container-fluid d-flex justify-content-between align-items-center" style="margin: 0% 1%; font-size: x-large; padding-bottom: 1%;">
+      <div class="d-flex align-items-left">
+        <span style="color: #bdc7ce; font-family: 'Times New Roman', Times, serif; font-size: 36px;">Welcome
+          <span>{{user.name}}</span></span>
+      </div>
+      <div class="profile-container">
+        <span class="material-icons md-36 profile-icon" (click)="toggleProfileBox()">
+          <i class="fas fa-user-circle" style="color: #bdc7ce;"></i>
+        </span>
+        <div class="profile-box" *ngIf="showProfileBox">
+          <a class="dropdown-item" routerLink="/updateprofile" (click)="closeProfileBox(); $event.stopPropagation()"><i class="fas fa-id-badge"></i> Profile</a>
+              <a class="dropdown-item" routerLink="/guide" (click)="closeProfileBox(); $event.stopPropagation()"><i class="fas fa-newspaper"></i> Guide</a>
+              <a class="dropdown-item" routerLink="/contactUs" (click)="closeProfileBox(); $event.stopPropagation()"><i class="fas fa-paper-plane"></i> Contact Us</a>
+              <a class="dropdown-item btn btn-link" (click)="signOut()"><i class="fa fa-sign-out"></i> Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="container-fluid" id="here">
+    <div class="row">
+      <div class="col-2" id="sidenav">
+        <div>
+          <h1 id="heading" style="font-size: 36px;">Spendora</h1>
+        </div><br>
+        <div>
+          <ul class="lists" style="font-family: 'Times New Roman', Times, serif;">
+            <li [ngClass]="{'active': currentRoute === '/dashboard'}"><a href="/dashboard" id="intext"><i class="fas fa-tachometer-alt"></i>&ensp;Dashboard</a></li><br><br>
+            <li [ngClass]="{'active': currentRoute === '/income'}"><a href="/income" id="intext"><i class="fas fa-wallet"></i>&ensp;Income</a></li><br><br>
+            <li [ngClass]="{'active': currentRoute === '/expenses'}"><a href="/expenses" id="intext"><i class="fas fa-money-bill-wave"></i>&ensp;Expense</a></li><br><br>
+            <li [ngClass]="{'active': currentRoute === '/budget'}"><a href="/budget" id="intext"><i class="fas fa-piggy-bank"></i>&ensp;Budget</a></li><br><br>
+            <li [ngClass]="{'active': currentRoute === '/reports'}"><a href="/reports" id="intext"><i class="fas fa-chart-line"></i>&ensp;Report</a></li><br><br>
+          </ul>
+        </div>
+      </div>
+  
+      <div class="col-md-9" style="margin-top: 2%; margin-left: 5%;">
+        <form (ngSubmit)="filter()" class="filter-form" #filterForm="ngForm" novalidate>
+          <!-- Type select -->
+          <div>
+            <label for="typeSelect" style="color: #bdc7ce;">Type:</label>
+            <select
+              id="typeSelect"
+              [(ngModel)]="filterValues.type"
+              name="type"
+              class="form-select"
+              required
+            >
+              <option value="all">All</option>
+              <option value="Income">Income</option>
+              <option value="Expense">Expense</option>
+            </select>
+          </div>
+        
+          <!-- Category select -->
+          <div>
+            <label for="categorySelect" style="color: #bdc7ce;">Category:</label>
+            <select
+              id="categorySelect"
+              [(ngModel)]="filterValues.category"
+              name="category"
+              [disabled]="filterValues.type === 'all'"
+              class="form-select"
+            >
+              <option value="all">All</option>
+              <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+        
+          <!-- Month input -->
+          <div>
+            <label for="monthSelect" style="color: #bdc7ce;">Month:</label>
+            <input
+              id="monthSelect"
+              type="month"
+              [(ngModel)]="filterValues.month"
+              name="month"
+              class="form-control"
+            />
+          </div>
+        
+          <!-- Start Date -->
+          <div>
+            <label for="startDate" style="color: #bdc7ce;">Start Date:</label>
+            <input
+              id="startDate"
+              type="date"
+              [(ngModel)]="filterValues.startDate"
+              name="startDate"
+              class="form-control"
+            />
+          </div>
+        
+          <!-- End Date -->
+          <div>
+            <label for="endDate" style="color: #bdc7ce;">End Date:</label>
+            <input
+              id="endDate"
+              type="date"
+              [(ngModel)]="filterValues.endDate"
+              name="endDate"
+              class="form-control"
+            />
+          </div>
+        
+          <!-- Buttons -->
+          <div class="filter-buttons">
+            <button
+              type="submit"
+              class="btn btn-success"
+              [disabled]="!filterForm.form.valid"
+            >
+              Apply Filter
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="resetFilter()">
+              Reset
+            </button>
+          </div>
+        </form>
+        <div class="card">
+          <h3 class="card-header text-center" style="font-size: 30px; color: #bdc7ce; font-family: 'Times New Roman', Times, serif;">
+            Transactions History
+          </h3>
+          <div class="card-body" style="max-height: 400px; overflow-y: scroll; scrollbar-width: auto; scrollbar-color: #ccc #0149707e;">
+            <ng-container *ngFor="let transaction of filteredTransactions">
+              <p class="superscript">{{ transaction.type === 'Income' ? 'Received from' : 'Paid to' }}</p>
+              <p class="paid-info d-flex align-items-center justify-content-between">
+                <img [src]="transaction.type === 'Income' ? 'assets/greenCheck.png' : 'assets/redCheck.png'" alt="{{ transaction.type }}" style="width: 20px; height: 20px;" />
+                <span class="item-name">{{ transaction.category || transaction.incomeType }}</span>
+                <span class="price">{{ transaction.amount | currency:'INR' }}</span>
+              </p>
+              <p style="font-size: 14px; color: #ccc;">{{ transaction.date | date: 'mediumDate' }}</p>
+              <hr style="border: 1px solid;">
+            </ng-container>
+            <p *ngIf="filteredTransactions.length === 0" class="text-center text-muted">No transactions found.</p>
+          </div>
+        </div>
+  
+        <button class="btn btn-success mt-3" (click)="downloadExcel()">Generate Report</button>
+      </div>
+    </div>
+  </div>
+  

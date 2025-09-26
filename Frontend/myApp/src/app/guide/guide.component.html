@@ -1,0 +1,59 @@
+<nav>
+    <div class="container-fluid d-flex justify-content-between align-items-center"
+    style="margin: 0% 1% 0% 1%;font-size: x-large;padding-bottom: 1%;">
+        <div class="d-flex align-items-left">
+            <span style="color: #bdc7ce;font-family: 'Times New Roman', Times, serif; font-size: 36px;">Welcome
+                <span>{{user.name}}</span></span>
+                <!-- <span id="heading" style="font-size: 36px;" class="stylish-underline"> Spendora</span> -->
+  
+        </div>
+        <div class="profile-container">
+          <span class="material-icons md-36 profile-icon" (click)="toggleProfileBox()"><i class="fas fa-user-circle"
+              style="color: #bdc7ce;"></i></span>
+          <!-- <div class="profile-box" *ngIf="showProfileBox">
+            <a class="dropdown-item" routerLink="/updateprofile" (click)="closeProfileBox()"><i class="fas fa-id-badge"></i>
+              Profile</a>
+            <a class="dropdown-item" routerLink="/updateprofile" (click)="closeProfileBox()"><i
+                class="fas fa-newspaper"></i> Guide</a>
+            <a class="dropdown-item" routerLink="/updateprofile" (click)="closeProfileBox()"><i
+                class="fas fa-paper-plane"></i> Contact Us</a>
+            <a class="dropdown-item" href="#" (click)="signOut()"><i class="fa fa-sign-out"></i> Sign Out</a>
+          </div> -->
+        </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2>User Guide</h2>
+                </div>
+                <div class="card-body">
+                    Welcome to my personal finance tracker — a tool created to help you take charge of your financial life with clarity and confidence. This tracker was built with the goal of simplifying money management for everyday users, whether you're budgeting for monthly expenses, saving for a big goal, or just trying to understand where your money goes.
+
+With this tool, you can easily track your income, expenses, and savings all in one place. You can link your bank accounts for automatic transaction updates or manually enter your spending if you prefer a more hands-on approach. Some features of this tracker include expense and income categories, budgeting tools, and visual reports so you can get clear insights into your financial habits.
+
+This project is all about making personal finance less overwhelming and more accessible. Whether you're a student, a working professional, or managing a household, this tracker is designed to help you stay organized, make informed decisions, and reach your financial goals — one step at a time.
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="center-button">
+      <button class="btn btn-primary" (click)="goBack()">Go Back</button>
+    </div>
+  </div>
+<br><br><br><br>
+  <div class="faq-container">
+    <h1>Frequently Asked Questions</h1><br>
+    <div *ngFor="let faq of faqs; let i = index" class="faq-item" (click)="toggleFaq(i)">
+      <div class="faq-question">
+        {{ faq.question }}
+        <span class="symbol">{{ faq.open ? '-' : '+' }}</span>
+      </div>
+      <div class="faq-answer" [class.open]="faq.open">
+        {{ faq.answer }}
+      </div>
+    </div>
+  </div>

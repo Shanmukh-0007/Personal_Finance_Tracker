@@ -1,0 +1,240 @@
+<nav>
+    <div class="container-fluid d-flex justify-content-between align-items-center"
+    style="margin: 0% 1% 0% 1%;font-size: x-large;padding-bottom: 1%;">
+        <div class="d-flex align-items-left">
+            <span style="color: #bdc7ce;font-family: 'Times New Roman', Times, serif; font-size: 36px;">Welcome
+            <span>{{user.name}}</span></span>
+                <!-- <span id="heading" style="font-size: 36px;" class="stylish-underline"> Spendora</span> -->
+  
+        </div>
+        <div class="profile-container">
+          <span class="material-icons md-36 profile-icon" (click)="toggleProfileBox()"><i class="fas fa-user-circle"
+              style="color: #bdc7ce;"></i></span>
+          <div class="profile-box" *ngIf="showProfileBox">
+            <a class="dropdown-item" routerLink="/updateprofile" (click)="closeProfileBox(); $event.stopPropagation()"><i class="fas fa-id-badge"></i> Profile</a>
+              <a class="dropdown-item" routerLink="/guide" (click)="closeProfileBox(); $event.stopPropagation()"><i class="fas fa-newspaper"></i> Guide</a>
+              <a class="dropdown-item" routerLink="/contactUs" (click)="closeProfileBox(); $event.stopPropagation()"><i class="fas fa-paper-plane"></i> Contact Us</a>
+              <a class="dropdown-item btn btn-link" (click)="signOut()"><i class="fa fa-sign-out"></i> Sign Out</a>
+          </div>
+        </div>
+    </div>
+  </nav>
+  <!-- <hr style="color: white;"> -->
+  
+  
+  <div class="container-fluid" id="here">
+    <div class="row">
+      <div class="col-2" id="sidenav">
+        <!-- <mat-sidenav-container id="navbar"> -->
+        <div>
+          <h1 id="heading" style="font-size: 36px;"> Spendora</h1>
+          <!-- <hr style="border: 2px solid;"> -->
+          <!-- <p style="color: #2c3e50;font-family:'Times New Roman', Times, serif; font-size: 30px;margin-left: 20px;padding: 1%;font-weight:600;">Hi {{user.name}}!</p> -->
+  
+        </div><br>
+        <div>
+          <ul class="lists" style="font-family: 'Times New Roman', Times, serif;">
+            <li [ngClass]="{'active':currentRoute === '/dashboard'}"><a href="/dashboard" id="intext"><i class="fas fa-tachometer-alt"></i>&ensp;Dashboard</a></li>
+            <br><br>
+            <li [ngClass]="{'active':currentRoute === '/income'}"><a href="/income" id="intext"><i class="fas fa-wallet"></i>&ensp;Income</a></li><br><br>
+            <li [ngClass]="{'active':currentRoute === '/expenses'}"><a href="/expenses" id="intext"><i class="fas fa-money-bill-wave"></i>&ensp;Expense</a></li>
+            <br><br>
+            <li [ngClass]="{'active':currentRoute === '/budget'}"><a href="/budget" id="intext"><i class="fas fa-piggy-bank"></i>&ensp;Budget</a></li><br><br>
+            <li [ngClass]="{'active':currentRoute === '/reports'}"><a href="/reports" id="intext"><i class="fas fa-chart-line"></i>&ensp;Report</a></li><br><br>
+          </ul>
+        </div>
+        <!-- </mat-sidenav-container> -->
+      </div>
+  
+  
+  
+      <div class="col-md-9" style="padding: 5% 0% 0% 5%;">
+  
+        <div class="row">
+          <div class="col-lg-6" id="inc">
+            <div class="card" id="total"style="background-color: #e48762; color: black;margin-left: 100px;width: 600px;">Total Expense:
+             {{totalExpense | currency:'INR'}}  </div>
+          </div>
+        </div>
+        <hr>
+  
+        <div class="row d-flex align-items-stretch" style="height: 70%; padding-top: 5%;">
+          <div class="col-lg-4 d-flex flex-column">
+            <div class="card shadow-sm h-100" id="cards">
+      
+      <div class="card-header" style="border-bottom: 1px solid #f0d785;">
+                <h4 class="mb-0" style="font-family: 'Times New Roman', Times, serif; text-align: center;color: #bdc7ce;font-size: 30px;">Add Expense</h4>
+              </div>
+  
+              <form [formGroup]="addExpenseForm" (ngSubmit)="onSubmit()">
+                <div class="card-body">
+  
+                  <!-- Expense Type -->
+                  <div class="form-group mb-3">
+                    <label for="expenseType" class="form-label" style="color: #bdc7ce;">Category<span style="color: red;">*</span></label>
+                    <select class="form-control" id="expenseType" formControlName="category" style="background-color: #0149707e;color: #bdc7ce;">
+                      <option value="" disabled selected>Select an option</option>
+                      <option *ngFor="let option of options" [value]="option">
+                        {{ option }}
+                      </option>
+                    </select>
+  
+                    <div class="alert alert-danger mt-2" *ngIf="addExpenseForm.controls['category'].errors 
+                                  && addExpenseForm.controls['category'].touched 
+                                  && addExpenseForm.controls['category'].dirty">
+                      <span *ngIf="addExpenseForm.controls['category'].errors?.['required']">
+                        Field Required
+                      </span>
+                    </div>
+                  </div>
+  
+                  <!-- description -->
+                  <div class="form-group mb-3">
+                    <label for="amount" class="form-label" style="color: #bdc7ce;">Description (optional)</label>
+                    <input type="text" class="form-control" id="description" formControlName="description"
+                      placeholder="description" style="background-color: #0149707e;color: #bdc7ce;"/>
+                  </div>
+  
+  
+  
+                  <!-- Amount -->
+                  <div class="form-group mb-3">
+                    <label for="amount" class="form-label" style="color: #bdc7ce;">Amount<span style="color: red;">*</span></label>
+                    <input type="number" class="form-control" id="amount" formControlName="amount"
+                      placeholder="Enter amount" style="background-color: #0149707e;color: #bdc7ce;"/>
+  
+                    <div class="alert alert-danger"
+                      *ngIf="addExpenseForm.controls.amount.errors && addExpenseForm.controls.amount.invalid && addExpenseForm.controls.amount.touched && addExpenseForm.controls.amount.dirty">
+                      <span *ngIf="addExpenseForm.controls.amount.errors?.['required']">Field Required</span>
+                      <span *ngIf="addExpenseForm.controls.amount.errors?.['min']">Amount should not be less than 1</span>
+                    </div>
+                  </div>
+  
+                  <!-- Date -->
+                  <div class="form-group mb-3">
+                    <label for="date" class="form-label" style="color: #bdc7ce;">Date</label>
+                    <input type="date" class="form-control" id="date" formControlName="date" style="background-color: #0149707e;color: #bdc7ce;"/>
+  
+                    <!-- <div class="alert alert-danger"
+                                  *ngIf="addExpenseForm.controls.date.errors && addExpenseForm.controls.date.invalid && addExpenseForm.controls.date.touched && addExpenseForm.controls.date.dirty">
+                                  <span *ngIf="addExpenseForm.controls.date.errors?.['required']">Field Required</span>
+                              </div> -->
+                  </div>
+  
+                  <!-- Submit -->
+                  <div class="text-center">
+                    <button type="submit" class="btn btn-danger px-4" [disabled]="!addExpenseForm.valid">
+                      Add Expense
+                    </button>
+                  </div>
+  
+                </div>
+              </form>
+            </div>
+          </div>
+  
+          <div class="col-md-4 col-lg-4 d-flex flex-column">
+            <div class="card shadow-sm h-100" id="cards1"> 
+              <div class="card-header" style="border-bottom: 1px solid #f0d785;">
+                <h1 class="mb-0 mb-3" style="font-family: 'Times New Roman', Times, serif;color: #bdc7ce;font-size: 30px;text-align: center;">Expenses </h1></div>
+  
+                <div class="card-body" style="max-height: 400px; overflow-y: scroll; scrollbar-width: auto; scrollbar-color: #ccc #0149707e;">
+                  <div class="col-12 mb-3" *ngFor="let expense of expenses">
+                    <div class="card border-success shadow-sm">
+                      <div class="card-body p-3 position-relative">
+                        <div class="position-absolute top-0 end-0 m-2 d-flex gap-1">
+                          <button class="icon-btn" (click)="onEdit(expense)">
+                            <i class="bi bi-pencil" style="height: 6px;width: 6px;"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-danger" (click)="onDelete(expense)">
+                            <i class="bi bi-trash" style="height: 6px;width: 6px;"></i>
+                          </button>
+                        </div>
+                        
+                        <h5 class="card-title text-success" style="font-size: 25px;font-family: 'Times New Roman', Times, serif;">{{ expense.category }}</h5>
+                        <p class="card-text mb-1">
+                          Amount: <strong>₹{{ expense.amount }}</strong>
+                        </p>
+                        <p class="card-text">
+                          Date: <small class="card-text mb-1">{{ expense.date | date:'mediumDate' }}</small>
+                        </p>
+                      </div>
+                      <div>
+                        <form *ngIf="selectedExpenseId === expense.expenseId" [formGroup]="editExpenseForm" (ngSubmit)="onUpdate()">
+                          <div class="card-body">
+  
+                            <!-- Expense Type -->
+                            <div class="form-group mb-3">
+                              <label for="expenseType" class="form-label" style="color: #bdc7ce;text-align: start;">Category</label>
+                              <select class="form-control" id="expenseType" formControlName="category" style="background-color: #0149707e;color: #bdc7ce;">
+                                <option value="" disabled selected>Select an option</option>
+                                <option *ngFor="let option of options" [value]="option">
+                                  {{ option }}
+                                </option>
+                              </select>
+            
+                              <div class="alert alert-danger mt-2" *ngIf="editExpenseForm.controls['category'].errors 
+                                            && editExpenseForm.controls['category'].touched 
+                                            && editExpenseForm.controls['category'].dirty">
+                                <span *ngIf="editExpenseForm.controls['category'].errors?.['required']">
+                                  Field Required
+                                </span>
+                              </div>
+                            </div>
+            
+                            <!-- description -->
+                            <div class="form-group mb-3">
+                              <label for="amount" class="form-label" style="color: #bdc7ce;">Description (optional)</label>
+                              <input type="text" class="form-control" id="description" formControlName="description"
+                                placeholder="description" style="background-color: #0149707e;color: #bdc7ce;"/>
+                            </div>
+            
+            
+            
+                            <!-- Amount -->
+                            <div class="form-group mb-3">
+                              <label for="amount" class="form-label" style="color: #bdc7ce;text-align: start;">Amount</label>
+                              <input type="number" class="form-control" id="amount" formControlName="amount"
+                                placeholder="Enter amount" style="background-color: #0149707e;color: #bdc7ce;"/>
+            
+                              <div class="alert alert-danger"
+                                *ngIf="editExpenseForm.controls.amount.errors && editExpenseForm.controls.amount.invalid && editExpenseForm.controls.amount.touched && editExpenseForm.controls.amount.dirty">
+                                <span *ngIf="editExpenseForm.controls.amount.errors?.['required']">Field Required</span>
+                                <span *ngIf="editExpenseForm.controls.amount.errors?.['min']">Amount should not be less than 1</span>
+                              </div>
+                            </div>
+            
+                            <!-- Date -->
+                            <div class="form-group mb-3">
+                              <label for="date" class="form-label" style="color: #bdc7ce;text-align: start;">Date</label>
+                              <input type="date" class="form-control" id="date" formControlName="date" style="background-color: #0149707e;color: #bdc7ce;"/>
+            
+                              <div class="alert alert-danger"
+                                            *ngIf="editExpenseForm.controls.date.errors && editExpenseForm.controls.date.invalid && editExpenseForm.controls.date.touched && editExpenseForm.controls.date.dirty">
+                                            <span *ngIf="editExpenseForm.controls.date.errors?.['required']">Field Required</span>
+                                        </div>
+                            </div>
+            
+                            <!-- Submit -->
+                            <div class="text-center">
+                              <button type="submit" class="btn btn-danger" [disabled]="!editExpenseForm.valid">
+                                Update Expense
+                              </button>
+                              <button type="cancel" class="btn btn-danger" (click)="cancelEdit()" style="margin-left: 7px;">Cancel</button>
+                            </div>
+            
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+  
+                <div *ngIf="expenses.length === 0" class="text-center text-muted mt-3">
+                  No expense records yet. Add one above!
+                </div>
+            </div>
+          </div>
+  
+        </div>
+      </div>

@@ -1,0 +1,11 @@
+Invalid PasswordError: Invalid Password
+    at services.login (C:\Users\vardh\OneDrive\Desktop\Personal_Finance_Tracker\Backend\services\services.js:33:19)
+    at async C:\Users\vardh\OneDrive\Desktop\Personal_Finance_Tracker\Backend\Routes\router.js:19:21
+User not foundError: User not found
+    at services.login (C:\Users\vardh\OneDrive\Desktop\Personal_Finance_Tracker\Backend\services\services.js:33:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async C:\Users\vardh\OneDrive\Desktop\Personal_Finance_Tracker\Backend\Routes\router.js:19:21
+Error: User already existsError: Error: User already exists
+    at services.signup (C:\Users\vardh\OneDrive\Desktop\Personal_Finance_Tracker\Backend\services\services.js:61:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async C:\Users\vardh\OneDrive\Desktop\Personal_Finance_Tracker\Backend\Routes\router.js:103:17

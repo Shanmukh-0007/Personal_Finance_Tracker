@@ -1,0 +1,103 @@
+/* Ensure the body takes full height and the background is fixed and covers the whole page */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background-image: url('../../assets/scarcity.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    /* filter: blur(50%) ; */
+    /* background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5),url('../../assets/login 111.png')); */
+  }
+  
+  /* Center the project title */
+  #project-title {
+    font-size: 60px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    margin:30px;
+    margin-right: 900px;
+    font-family: 'Times New Roman', Times, serif;
+    align-self: center;
+    margin-left: 590px;
+
+  }
+  
+  /* Login card styling */
+  #card1 {
+     background-color: rgba(182, 179, 179, 0.664); 
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+    width: 400px;
+    max-width: 500px;
+    align-self: center;
+    margin-left: 500px;
+    overflow-y: auto; 
+    height: 500px;
+  
+  }
+  
+  /* Optional: Responsive tweaks */
+  @media (max-width: 768px) {
+    #project-title {
+      font-size: 54px;
+    }
+
+}
+  
+  #loginTitle{
+    font-size: 46px;
+    color: #1e1e1e;
+    /* font-weight: bold; */
+    /* font-family: cursive; */
+    font-family: 'Times New Roman', Times, serif;
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.7);
+  }
+  label{
+    font-size: 15px;
+    color: black;
+    /* font-family: cursive; */
+  }
+
+
+  #loginbtn {
+    background-color: rgba(35, 166, 161, 0.8);
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#loginbtn:hover {
+    background-color: rgba(35, 166, 161, 1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+#loginbtn:disabled {
+    background-color: rgba(35, 166, 161, 0.5);
+    cursor: not-allowed;
+}
+
+
+*{
+    cursor: pointer;
+    caret-color: transparent;
+}
+input{
+    caret-color: auto;
+}

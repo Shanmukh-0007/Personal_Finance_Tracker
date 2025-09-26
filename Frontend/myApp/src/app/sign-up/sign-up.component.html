@@ -1,0 +1,97 @@
+<body>
+    
+  
+    <div class="container-fluid" id="signupPage">
+      <div class="row"><h1 id="heading" class="text text-center" style="float: right;">Spendora</h1>
+        <div class="col-8">
+          <div class="card" id="card1" style="float: right;">
+    
+            <h1 class="text text-center" style="color: #1e1e1e;text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.7); margin-top: 20px; font-family: 'Times New Roman', Times, serif; font-size: 46px;">Sign Up</h1>
+  
+            <form [formGroup]="signupForm" (ngSubmit)="onRegister()">
+              <div class="card-body">
+  
+                <!-- Username -->
+                <div class="form-group" >
+                  <label for="userName">User Name<span style="color: red;">*</span></label>
+                  <input type="text" id="userName" name="userName" class="form-control" formControlName="name" />
+                  <div
+                    class="alert alert-danger"
+                    *ngIf="signupForm.controls.name.errors && signupForm.controls.name.touched"
+                  >
+                    <span *ngIf="signupForm.controls.name.errors?.['required']">Field Required</span>
+                  </div>
+                </div>
+  
+                <!-- Email -->
+                <div class="form-group" style="margin-top: 8px;">
+                  <label for="email">Email Id<span style="color: red;">*</span></label>
+                  <input type="text" id="email" class="form-control" name="email" formControlName="emailId" />
+                  <div
+                    class="alert alert-danger"
+                    *ngIf="signupForm.controls.emailId.errors && signupForm.controls.emailId.touched"
+                  >
+                    <span *ngIf="signupForm.controls.emailId.errors?.['required']">Field Required</span>
+                    <span *ngIf="signupForm.controls.emailId.errors?.['email']">Invalid email format</span>
+                  </div>
+                </div>
+  
+                <!-- Password -->
+                <div class="form-group" style="margin-top: 8px;">
+                  <label for="password">Password<span style="color: red;">*</span></label>
+                  <input type="password" id="password" name="password" class="form-control" formControlName="password" />
+                  <div
+                    class="alert alert-danger"
+                    *ngIf="signupForm.controls.password.errors && signupForm.controls.password.touched"
+                  >
+                    <span *ngIf="signupForm.controls.password.errors?.['required']">Field Required</span>
+                    <span *ngIf="signupForm.controls.password.errors?.['pattern']">
+                      Password must be 8 to 12 characters, with at least one letter and one number
+                    </span>
+                  </div>
+                </div>
+  
+                <!-- Confirm Password -->
+                <div class="form-group" style="margin-top: 8px;">
+                  <label for="confirmpassword">Confirm Password<span style="color: red;">*</span></label>
+                  <input
+                    type="password"
+                    id="confirmpassword"
+                    name="confirmpassword"
+                    class="form-control"
+                    formControlName="confirmpassword"
+                  />
+                  <div
+                    class="alert alert-danger"
+                    *ngIf="signupForm.controls.confirmpassword.touched && signupForm.hasError('passwordMismatch')"
+                  >
+                    Passwords do not match
+                  </div>
+                  <div
+                    class="alert alert-danger"
+                    *ngIf="signupForm.controls.confirmpassword.errors?.['required'] && signupForm.controls.confirmpassword.touched">
+                    Field Required
+                  </div>
+                </div>
+  
+                <br />
+  
+                <!-- Submit Button -->
+                <div class="form-group">
+                  <button class="btn btn-primary" id="signupbtn" type="submit" [disabled]="!signupForm.valid" >
+                    Sign Up
+                  </button>
+                </div>
+                
+                <!-- Login Redirect -->
+                <div class="form-group" style="margin-top: 10px;">Already a user? <span><a routerLink="/login" >Login</a> here
+                </span>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  

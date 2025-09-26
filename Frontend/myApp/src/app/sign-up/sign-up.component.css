@@ -1,0 +1,73 @@
+#heading {
+    font-family: 'Times New Roman', Times, serif;
+    /* text-align: center; */
+    margin: 40px;
+    font-size: 60px;
+    color: #ffffff;
+    /* margin-left: 50%; */
+    align-self: center;
+    
+}
+
+#card1 {
+    width: 400px;
+    height: 100%;
+    /* background-color: rgba(255, 255, 255, 0.7); */
+    background-color: rgba(182, 179, 179, 0.747); 
+    
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    /* overflow-y: auto; */
+    /* margin-right: 80px; */
+   padding: 0px 25px;
+   align-self: center;
+   
+
+}
+* {
+    cursor: pointer;
+    caret-color: transparent;
+}
+
+input, textarea, select {
+    caret-color: auto;
+    cursor: text;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background-image: url('../../assets/scarcity.webp');
+    /* background-image: url('../../assets/6e2a56ef-3096-40f6-a2c0-7fcdf04b2817.png'); */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    background-color: grey;
+    overflow: hidden;
+}
+#signupbtn {
+    background-color: rgba(35, 166, 162, 0.87);
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#signupbtn:hover {
+    background-color: rgba(35, 166, 161, 1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+#signupbtn:disabled {
+    background-color: rgba(35, 166, 161, 0.5);
+    cursor: not-allowed;
+}
